@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Baby Studio - ร้านเบเกอรี่โฮมเมด & เค้กออกแบบเองได้</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background-color: #e4cef3;
+            color: #4a3b32;
+        }
+
+        .navbar {
+            background-color: #b8a9db;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #2f2c33 !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfy_fJ1IuO8qovuChYxCXe0M0nwL290vu2N5ejHsltyycfelUX1QcqFQWF&s=10') no-repeat center center/cover;
+            padding: 100px 0;
+        }
+
+        .btn-custom {
+            background-color: #bca1da;
+            color: rgb(109, 97, 97);
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #d6c3ee;
+            color: #000000;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #000000;
+        }
+
+        /* ดีไซน์การ์ดเลือกแบบเค้กให้เท่ากันทั้งหมด */
+        .cake-option-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 120px;
+            /* ล็อกความสูงให้กล่องเท่ากันเป๊ะ */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cake-option-card:hover {
+            border-color: #d0bfda;
+            background-color: #fffdfa;
+        }
+
+        .cake-radio {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .cake-radio:checked+.cake-option-card {
+            border-color: #000000;
+            background-color: #e3c8f5;
+        }
+
+        footer {
+            background-color: #332723;
+            color: #faedcd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-cake-candles me-2"></i>Sweet Studio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">เมนูแนะนำ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#order">สั่งทำเค้กของคุณเลย</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero-section text-center">
+        <div class="container py-5">
+            <h1 class="display-4 fw-bold text-dark mb-3">ออกแบบเค้กในฝันของคุณเอง</h1>
+            <p class="lead mb-4">เบเกอรี่โฮมเมด อบสดใหม่ทุกวัน ใช้วัตถุดิบพรีเมียม
+                เลือกตกแต่งหน้าและเขียนข้อความได้ตามใจชอบ</p>
+            <a href="#order" class="btn btn-custom btn-lg px-4 py-2 rounded-pill fw-bold">สั่งทำเค้กของคุณเลย</a>
+        </div>
+    </header>
+
+    <section id="menu" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">เมนูยอดนิยม</h2>
+            <p class="text-muted">เค้กและเบเกอรี่ที่ได้รับความนิยมสูงสุดจากทางร้าน</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/1.jpg" class="card-img-top rounded-top-4" alt="Strawberry Cake">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Baby Mini Cakes red velvet</h5>
+                        <p class="card-text text-muted">รสชาติใหม่สุดฮิต</p>
+                        <p class="fw-bold text-success">เริ่มต้น 170.-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/3.jpeg" class="card-img-top rounded-top-4" alt="Chocolate Cake">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Baby Cake Mini Birthday Set</h5>
+                        <p class="card-text text-muted">คละได้ 3 รสชาติ</p>
+                        <p class="fw-bold text-success">เริ่มต้น 690.-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/2.jpg" class="card-img-top rounded-top-4" alt="Minimal Cake">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">Baby Half Cake</h5>
+                        <p class="card-text text-muted">เค้กน่ารักครึ่งปอนด์</p>
+                        <p class="fw-bold text-success">เริ่มต้น 490.-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="bg-white py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold"><i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i>ออกแบบ &
+                    จองเค้กล่วงหน้า</h2>
+                <p class="text-muted">กรุณาสั่งล่วงหน้าอย่างน้อย 2-3 วัน เพื่อความประณีตและสดใหม่</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="card p-4 p-md-5 shadow bg-white">
+                        <form id="cakeOrderForm" onsubmit="submitForm(event)">
+
+                            <h5 class="mb-3 fw-bold text-secondary"><i class="fa-solid fa-address-card me-2"></i>1.
+                                ข้อมูลติดต่อผู้สั่งซื้อ</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">ชื่อ-นามสกุลของคุณ *</label>
+                                    <input type="text" class="form-control" required
+                                        placeholder="ตัวอย่าง: คุณมินตรา รักหวาน">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">เบอร์โทรศัพท์ที่ติดต่อได้ *</label>
+                                    <input type="tel" class="form-control" required placeholder="ตัวอย่าง: 08XXXXXXXX">
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3 fw-bold text-secondary"><i class="fa-solid fa-shapes me-2"></i>2.
+                                เลือกรูปแบบและรูปทรงของเค้ก *</h5>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label class="w-100">
+                                        <input type="radio" name="cakeShape" value="ทรงกลมคลาสสิก" class="cake-radio"
+                                            checked onclick="toggleUploadArea(false)">
+                                        <div class="cake-option-card p-2 text-center">
+                                            <i class="fa-regular fa-circle-dot fa-2x mb-2 text-secondary"></i>
+                                            <div class="fw-bold">Classic cakes</div>
+                                            <small class="text-muted">ทรงมาตรฐาน ยอดนิยม</small>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="w-100">
+                                        <input type="radio" name="cakeShape" value="Cake Set" class="cake-radio"
+                                            onclick="toggleUploadArea(false)">
+                                        <div class="cake-option-card p-2 text-center">
+                                            <i class="fa-solid fa-heart fa-2x mb-2 text-danger"></i>
+                                            <div class="fw-bold">Cake Set</div>
+                                            <small class="text-muted">เหมาะสำหรับคนพิเศษ</small>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="w-100">
+                                        <input type="radio" name="cakeShape" value="สั่งทำตามรูปภาพตัวอย่าง"
+                                            class="cake-radio" id="radioCustomImage" onclick="toggleUploadArea(true)">
+                                        <div class="cake-option-card p-2 text-center">
+                                            <i class="fa-solid fa-camera fa-2x mb-2 text-success"></i>
+                                            <div class="fw-bold">แนบรูปรุ่นที่อยากได้</div>
+                                            <small class="text-muted">แนบรูป</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="uploadFieldContainer"
+                                class="mb-4 d-none p-3 bg-light rounded-3 border border-success-subtle">
+                                <label class="form-label text-success"><i class="fa-solid fa-upload me-1"></i>
+                                    อัปโหลดรูปภาพเค้กตัวอย่างของคุณ *</label>
+                                <input class="form-control" type="file" id="cakeImageInput" accept="image/*"
+                                    onchange="previewImage(event)">
+                                <div class="mt-3 text-center d-none" id="imagePreviewContainer">
+                                    <p class="small text-muted mb-1">ภาพตัวอย่างที่เลือก:</p>
+                                    <img id="imagePreview" src="#" alt="ภาพตัวอย่างเค้ก" class="img-thumbnail shadow-sm"
+                                        style="max-height: 180px;">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">รสชาติเนื้อเค้กภายใน *</label>
+                                    <select class="form-select" required>
+                                        <option value="" disabled selected>คลิกเลือกสอดไส้รสชาติ...</option>
+                                        <option value="ดับเบิ้ลช็อคโกแลต">Double Chocolate</option>
+                                        <option value="เรดเวลเวด">Red velvet</option>
+                                        <option value="นมเย็น">Nom Yen</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">ขนาดปอนด์ที่ต้องการ *</label>
+                                    <select class="form-select" required>
+                                        <option value="" disabled selected>คลิกเลือกขนาด...</option>
+                                        <option value="0.5 ปอนด์">Baby Mini Cakes (สำหรับ 1 คน)</option>
+                                        <option value="1 ปอนด์">1 ปอนด์ (ขนาดมาตรฐาน 3-4 คน)</option>
+                                        <option value="2 ปอนด์">Baby Cake Mini Birthday Set (เซ็ต 4 ชิ้น สำหรับ 2-3)
+                                    </select>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3 fw-bold text-secondary"><i class="fa-solid fa-pen-nib me-2"></i>3.
+                                ออกแบบตกแต่ง & เขียนหน้าเค้ก</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">เลือกโทนสีหน้่าเค้กได้</label>
+                                <input type="text" class="form-control"
+                                    placeholder="เช่น สีตามรสชาติเค้ก, สีขาว, สีชอคโกแลต">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">การโรยสปิงเคิล (เลือกได้ 1 ข้อ)</label>
+                                <div class="row g-2 px-2">
+                                    <div class="col-6 col-md-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="โรยสปริงเคิล"
+                                                id="opt1">
+                                            <label class="form-check-label" for="opt1">โรยทั้งหน้าเค้ก</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="เพิ่มผลไม้สด"
+                                                id="opt2">
+                                            <label class="form-check-label" for="opt2">โรยรอบข้อความหน้าเค้ก</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="บีบครีมระบายรอบๆ"
+                                                id="opt3">
+                                            <label class="form-check-label" for="opt3">โรยสปริงเคิลทั้งเค้ก</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="วาดการ์ตูนน่ารัก"
+                                                id="opt4">
+                                            <label class="form-check-label" for="opt4">ไม่โรยสปิงเคิล</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-light rounded-3 border border-warning-subtle mb-4">
+                                <div class="mb-3">
+                                    <label class="form-label text-danger fs-5"><i
+                                            class="fa-solid fa-quote-left me-1"></i> ข้อความที่ต้องการเขียนหน้าเค้ก <i
+                                            class="fa-solid fa-quote-right ms-1"></i></label>
+                                    <input type="text" class="form-control form-control-lg border-danger-subtle"
+                                        maxlength="40" placeholder="เช่น Happy Birthday Name / ขอให้มีความสุขมากๆ นะคะ">
+                                    <div class="form-text text-muted">เขียนได้ไม่เกิน 40 ตัวอักษร เพื่อความสวยงาม
+                                        (หากไม่ต้องการเขียนให้เว้นว่างไว้ได้)</div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label small text-secondary">ระบุสีของตัวอักษร</label>
+                                        <input type="text" class="form-control form-control-sm"
+                                            placeholder="เช่น ตัวหนังสือสีแดง, สีขาว">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3 fw-bold text-secondary"><i class="fa-solid fa-clock me-2"></i>4.
+                                เลือกวันและเวลานัดรับเค้กสั่งซื้อ</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">วันที่ต้องการรับเค้ก *</label>
+                                    <input type="date" class="form-control" required id="orderDate">
+                                    <div class="form-text text-danger">* รบกวนสั่งทำล่วงหน้าอย่างน้อย 2 วัน
+                                        เพื่อความสดใหม่และคิวที่แน่นอนครับ</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">เวลานัดรับที่สะดวก *</label>
+                                    <input type="time" class="form-control" required>
+                                    <div class="form-text text-muted">เวลาเปิดร้านสำหรับรับเค้ก: 10:00 - 20:00 น.</div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 pt-2">
+                                <button type="submit" class="btn btn-custom btn-lg fw-bold p-3 rounded-pill shadow-sm">
+                                    <i class="fa-solid fa-basket-shopping me-2"></i> ยืนยันการสั่งซื้อและจองเค้กล่วงหน้า
+                                </button>
+                                <p class="text-center small text-muted mt-2">เมื่อส่งฟอร์มสำเร็จ
+                                    ข้อมูลและรูปภาพจะถูกส่งเข้าระบบ
+                                    จากนั้นทางร้านจะรีบติดต่อกลับไปเพื่อสรุปราคาและยืนยันออเดอร์นะคะ</p>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
